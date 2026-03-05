@@ -1,0 +1,15 @@
+# Ignorar dependencias y binarios de .NET
+bin/
+obj/
+.vs/
+*.user
+
+# Ignorar la base de datos local SQLite (MUY IMPORTANTE)
+*.db
+*.db-shm
+*.db-wal
+
+# Ignorar archivos de configuración que puedan tener secretos
+appsettings.json
+appsettings.Development.json
+secrets.json

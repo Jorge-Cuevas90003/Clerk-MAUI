@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MobileAuthApp.MainPage"
+             BackgroundColor="#F3F4F6">
+
+    <Grid>
+        <!-- Contenido Principal -->
+        <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Center">
+
+            <Label Text="Auth Demo"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" 
+                   TextColor="#111827"/>
+
+            <Label Text="Ingreso corporativo seguro"
+                   FontSize="16"
+                   TextColor="#6B7280"
+                   HorizontalOptions="Center" />
+
+            <Border StrokeShape="RoundRectangle 10" 
+                    StrokeThickness="0"
+                    BackgroundColor="White"
+                    Padding="20"
+                    Margin="0,20,0,0">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.1" Radius="10" Offset="0,5"/>
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- BOTÓN QUE DISPARA EL LOGIN -->
+                    <Button x:Name="BtnLogin"
+                            Text="Iniciar Sesión (Clerk OTP)"
+                            BackgroundColor="#4F46E5"
+                            TextColor="White"
+                            HeightRequest="50"
+                            CornerRadius="8"
+                            Clicked="OnLoginClicked"/>
+
+                    <!-- ETIQUETA DE ESTADO (Resuelve el error 'LblStatus') -->
+                    <Label x:Name="LblStatus"
+                           Text="Esperando autenticación..."
+                           FontSize="12"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+
+        <!-- PANTALLA DE CARGA (Resuelve el error 'LoadingOverlay') -->
+        <Grid x:Name="LoadingOverlay" IsVisible="False" BackgroundColor="#80000000">
+            <ActivityIndicator IsRunning="True" Color="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+        </Grid>
+
+    </Grid>
+</ContentPage>
